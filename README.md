@@ -1,5 +1,8 @@
 # cobsmith — random COBOL program generator
 
+**Website and playground: <https://iladin.github.io/cobsmith/>** (generate a program from any seed in the browser,
+and read a gallery of programs with their real GnuCOBOL output).
+
 A csmith-style generator, but for COBOL instead of C.
 Pointed at a seed, it emits a complete, deterministic, fixed-format
 COBOL program (DATA + PROCEDURE DIVISION) that compiles with
@@ -72,3 +75,18 @@ Result at time of writing: **2000/2000 structural checks pass;
    in-place multiplier must be a numeric name.
 5. Alphanumeric table items cannot appear in numeric contexts (and
    vice versa) — the generator tracks item kinds.
+
+## Website (site/, tools/build_site.py)
+
+The GitHub Pages site is built by `.github/workflows/pages.yml` on every push to
+`main`. `tools/build_site.py` copies `site/` and `cobsmith.py` (the playground runs
+the real generator in the browser under Pyodide), then generates, checks, compiles
+and runs a gallery and a 500-seed fuzz run with GnuCOBOL, and writes the results to
+`data/site.json`. Every number on the site comes from that run.
+
+```
+python tools/build_site.py --out _site --fuzz 200   # needs cobc on PATH for compile/run numbers
+python -m http.server -d _site 8000
+```
+
+Pages must be set to deploy from **GitHub Actions** (Settings → Pages → Source).
