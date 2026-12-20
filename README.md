@@ -1,6 +1,6 @@
 # cobsmith — random COBOL program generator
 
-**Website and playground: <https://iladin.github.io/cobsmith/>** (generate a program from any seed in the browser,
+**Website and playground: <https://cobolverse.github.io/cobsmith/>** (generate a program from any seed in the browser,
 and read a gallery of programs with their real GnuCOBOL output).
 
 A csmith-style generator, but for COBOL instead of C.

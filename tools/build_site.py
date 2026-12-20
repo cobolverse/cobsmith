@@ -181,7 +181,7 @@ def main():
         "built": datetime.datetime.now(datetime.timezone.utc)
                  .strftime("%Y-%m-%d %H:%M UTC"),
         "commit": sha or None,
-        "repo": os.environ.get("GITHUB_REPOSITORY", "iladin/cobsmith"),
+        "repo": os.environ.get("GITHUB_REPOSITORY", "cobolverse/cobsmith"),
         "cobc": cobc_version(cobc),
         "python": platform.python_version(),
         "platform": f"{platform.system()} {platform.machine()}",
